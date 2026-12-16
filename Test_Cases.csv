@@ -1,0 +1,120 @@
+﻿Test Case ID,Test Suite ID,Test Suite,Requirement ID,Acceptance Criteria ID,Test Scenario,Preconditions,Test Data,Test Steps,Expected Result,Priority,Test Type,Status,Actual Result
+TC-001,TS-01,Authentication,FR-01,AC-01,Register using a unique email,Visitor signed out; registration available; email unused,qa.new@example.test; policy-compliant password; valid required profile fields,"1. Open registration
+2. Enter unique email and other required valid fields
+3. Submit
+4. Attempt login using the new credentials",Account is created once; success is indicated; new credentials authenticate.,High,Smoke; Regression; Automation Candidate,Not Executed,
+TC-002,TS-01,Authentication,FR-01,AC-02,Reject duplicate email registration,Account A already exists; visitor signed out,Account A email; valid password and required fields,"1. Open registration
+2. Enter Account A email and other valid fields
+3. Submit
+4. Check for rejection",Registration error appears; no second account is created for the same email.,High,Negative; Regression; Automation Candidate,Not Executed,
+TC-003,TS-01,Authentication,FR-01,,Reject malformed email registration,Visitor signed out; registration available,not-an-email; valid password and required fields,"1. Open registration
+2. Enter malformed email and other valid fields
+3. Submit",Validation rejects the email; no account is created.,Medium,Negative; Regression; Automation Candidate,Not Executed,
+TC-004,TS-01,Authentication,FR-02,AC-03,Login using valid credentials,Account A is registered and signed out,Account A email and correct password,"1. Open login
+2. Enter Account A credentials
+3. Submit
+4. Open account area",Authentication succeeds; account area is accessible to Account A.,High,Smoke; Regression; Automation Candidate,Not Executed,
+TC-005,TS-01,Authentication,FR-02,AC-04,Reject incorrect password,Account A exists; visitor signed out,Account A email; wrong password,"1. Open login
+2. Enter email and incorrect password
+3. Submit
+4. Attempt to open account area",Generic login error appears; authentication fails; account area remains inaccessible.,High,Negative; Regression; Automation Candidate,Not Executed,
+TC-006,TS-01,Authentication,FR-02,,Reject unknown account with generic error,Visitor signed out; Account A exists for comparison,Unused email; incorrect password; Account A email,"1. Attempt login with Account A and wrong password
+2. Record message
+3. Attempt login with unused email and wrong password
+4. Compare outcomes",Both attempts are rejected with generic errors that do not reveal which email exists.,High,Negative; Regression; Automation Candidate,Not Executed,
+TC-007,TS-01,Authentication,FR-03,AC-05,Recover password using a valid reset link,Account A exists; authorized test inbox accessible,Account A email; new policy-compliant password,"1. Request password recovery for Account A
+2. Open link from test inbox before expiry
+3. Set new password
+4. Try old password
+5. Try new password",Reset link reaches registered inbox; password is replaced; old password is rejected and new password authenticates.,Medium,Smoke; Regression,Not Executed,
+TC-008,TS-01,Authentication,FR-03,,Reject expired password reset link,Account A exists; reset lifetime confirmed; test inbox available,Reset link older than configured lifetime,"1. Request a reset link
+2. Wait until configured expiration or use approved test fixture
+3. Open expired link
+4. Attempt password replacement
+5. Check existing password",Expired link cannot change password; existing credentials remain valid.,Medium,Negative; Regression,Not Executed,
+TC-009,TS-02,Book Catalog and Search,FR-04,AC-06,Browse published books,Published catalog contains known fixture books,"Clean Code; known author, price and availability","1. Open catalog as visitor
+2. Find fixture books
+3. Compare displayed title, author, price and availability to fixture","Published books are displayed with correct title, author, price and availability.",High,Smoke; Regression; Automation Candidate,Not Executed,
+TC-010,TS-02,Book Catalog and Search,FR-05,AC-07,Search by exact title,Clean Code is published,Clean Code,"1. Open search
+2. Enter Clean Code
+3. Submit
+4. Inspect result list",Results include Clean Code and correspond to the search title.,High,Smoke; Regression; Automation Candidate,Not Executed,
+TC-011,TS-02,Book Catalog and Search,FR-05,,Search by author,Catalog includes books by a known fixture author,Fixture author name,"1. Open search
+2. Select author search if applicable
+3. Enter author name
+4. Submit
+5. Inspect returned titles and authors",Results include the author's matching published books.,High,Regression; Automation Candidate,Not Executed,
+TC-012,TS-02,Book Catalog and Search,FR-05,,Search by category,Catalog contains known books in a defined category,Programming (fixture category),"1. Open search or category filter
+2. Select or enter Programming
+3. Apply
+4. Inspect result list",Results include published books matching the category.,Medium,Regression; Automation Candidate,Not Executed,
+TC-013,TS-02,Book Catalog and Search,FR-05,AC-08,Display no-results message,Catalog accessible; term absent from catalog,zz_no_book_987654,"1. Open search
+2. Enter term
+3. Submit
+4. Inspect results",No matching books appear; clear no-results message is displayed.,Medium,Negative; Regression; Automation Candidate,Not Executed,
+TC-014,TS-02,Book Catalog and Search,FR-06,AC-09,View complete book details,Fixture book exists and is published,Clean Code; known details,"1. Open catalog
+2. Select Clean Code
+3. Compare detail page with fixture","Correct title, author, description, price and stock status appear for selected book.",High,Smoke; Regression; Automation Candidate,Not Executed,
+TC-015,TS-03,Shopping Cart,FR-07,AC-10,Add one available book,Signed-in Account A; cart empty; fixture book stock 3,Book A; quantity 1,"1. Open Book A
+2. Add one copy
+3. Open cart
+4. Check line item and quantity",Cart contains Book A exactly once with quantity 1.,High,Smoke; Regression; Automation Candidate,Not Executed,
+TC-016,TS-03,Shopping Cart,FR-07,AC-11,Reject out-of-stock book,Cart empty; fixture Book B stock 0,Book B; quantity 1,"1. Open Book B
+2. Attempt Add to Cart if enabled
+3. Open cart
+4. Observe availability feedback",Unavailable book is not added; cart unchanged; availability is clearly indicated.,High,Negative; Regression; Automation Candidate,Not Executed,
+TC-017,TS-03,Shopping Cart,FR-07,,Reject adding more copies than available,Cart empty; fixture Book A stock 3,Requested total quantity 4,"1. Open Book A
+2. Attempt to add four copies via quantity selector or repeated adds
+3. Open cart",Request exceeding stock is rejected or prevented; cart quantity never exceeds 3; availability feedback is clear.,High,Negative; Regression; Automation Candidate,Not Executed,
+TC-018,TS-03,Shopping Cart,FR-08,AC-12,Update quantity and recalculate subtotal,Cart holds 1 Book A; unit price 100; stock 5,New quantity 2,"1. Open cart
+2. Change quantity from 1 to 2
+3. Apply update if needed
+4. Inspect quantity and item subtotal",Quantity is 2; item subtotal is 200 before tax or shipping.,High,Smoke; Regression; Automation Candidate,Not Executed,
+TC-019,TS-03,Shopping Cart,FR-08,,Reject nonpositive quantity update,Cart contains one book; stock 5,Quantity -1,"1. Open cart
+2. Enter -1 in quantity control if possible
+3. Apply update
+4. Inspect quantity and subtotal",Negative quantity cannot be accepted; previous valid quantity remains; subtotal is not negative.,High,Negative; Regression; Automation Candidate,Not Executed,
+TC-020,TS-03,Shopping Cart,FR-08,,Reject quantity above stock,Cart holds one Book A; fixture stock 5,Quantity 6,"1. Open cart
+2. Attempt to update quantity to 6
+3. Apply if possible
+4. Inspect quantity and subtotal",Quantity above stock is prevented or rejected; valid quantity and correct subtotal are retained.,High,Negative; Regression; Automation Candidate,Not Executed,
+TC-021,TS-03,Shopping Cart,FR-09,AC-13,Remove last cart item,Cart contains exactly one book,Book A; quantity 1,"1. Open cart
+2. Remove Book A
+3. Confirm if prompted
+4. Inspect cart and item subtotal",Cart is empty; item subtotal becomes zero.,High,Smoke; Regression; Automation Candidate,Not Executed,
+TC-022,TS-04,Checkout and Payment,FR-10,AC-14,Complete checkout with approved payment,Signed-in Account A; nonempty in-stock cart; approved payment sandbox,Valid shipping fixture; sandbox approval token,"1. Start checkout
+2. Enter valid shipping details
+3. Select sandbox payment
+4. Review totals
+5. Submit approved payment
+6. Inspect outcome",Payment is accepted in sandbox and checkout reports success.,High,Smoke; Regression,Not Executed,
+TC-023,TS-04,Checkout and Payment,FR-10,AC-15,Handle declined payment,Signed-in Account A; nonempty in-stock cart; sandbox available,Valid shipping fixture; sandbox decline token,"1. Start checkout
+2. Enter valid shipping details
+3. Submit sandbox decline payment
+4. Inspect error
+5. Check order history",Payment error is shown; no new confirmed order is created.,High,Negative; Regression,Not Executed,
+TC-024,TS-04,Checkout and Payment,FR-10,,Require sign-in before checkout,Signed-out visitor; cart available and nonempty,Available test book,"1. Attempt checkout from visitor cart
+2. Observe response
+3. Check whether payment/confirmation can proceed without login",Checkout requires authentication before purchase; no order or payment is created while unauthenticated.,High,Negative; Regression; Automation Candidate,Not Executed,
+TC-025,TS-04,Checkout and Payment,FR-10,,Prevent checkout with empty cart,Signed-in Account A; empty cart,No items,"1. Open cart
+2. Attempt checkout if control exists
+3. Observe checkout state",Checkout cannot proceed with empty cart; no payment or order is created.,High,Negative; Regression; Automation Candidate,Not Executed,
+TC-026,TS-04,Checkout and Payment,FR-10,,Reject missing required shipping details,Signed-in Account A; nonempty cart; confirmed shipping rules,Leave one confirmed mandatory shipping field blank; other fields valid,"1. Start checkout
+2. Enter valid required details except chosen field
+3. Attempt to continue or submit
+4. Observe response",Missing required field is identified; payment and confirmed order creation do not proceed.,High,Negative; Regression; Automation Candidate,Not Executed,
+TC-027,TS-05,Order Confirmation,FR-11,AC-16,Create one order with accurate total and unique reference,Signed-in Account A; in-stock nonempty cart; sandbox approved; prior reference available,Known cart total including confirmed fees; approved sandbox payment,"1. Review final total
+2. Complete checkout once
+3. Inspect confirmation reference and total
+4. Compare reference with prior order
+5. Refresh confirmation and check order history",One confirmed order is created; reference is unique; total equals final checkout total; refresh does not create another order.,High,Smoke; Regression,Not Executed,
+TC-028,TS-06,Account Management,FR-12,,View and update own profile,Signed-in Account A; editable fields confirmed,Updated valid display name or other editable field,"1. Open profile
+2. Compare displayed details with Account A
+3. Change editable field
+4. Save
+5. Reload profile",Account A profile is shown; valid changes are saved and persist after reload.,Medium,Regression; Automation Candidate,Not Executed,
+TC-029,TS-06,Account Management,FR-12,AC-17,View only own order history,Account A and B have distinct test orders; signed in as A,Known A and B order references,"1. Open Account A order history
+2. Compare displayed references to test fixtures",Account A orders are listed; Account B orders are not displayed.,High,Smoke; Regression; Automation Candidate,Not Executed,
+TC-030,TS-06,Account Management,FR-12; NFR-02,AC-18,Deny access to another customer's order,Authorized staging; Account A signed in; known test order belonging to Account B,Account B test order reference or detail URL,"1. Open Account A own order to verify access
+2. Request known Account B test order using authorized test fixture
+3. Inspect response",Access to B order is denied; no private order information is disclosed.,High,Negative; Regression; Automation Candidate,Not Executed,
